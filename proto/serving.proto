@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package serving;
+
+option go_package = "github.com/yourname/serving-platform/proto";
+
+service InferenceService {
+  rpc Infer(InferenceRequestBatch) returns (InferenceResponseBatch);
+}
+
+message InferenceRequest {
+  string request_id = 1;
+  string prompt = 2;
+  int32 priority = 3;
+  int64 deadline_ms = 4;
+}
+
+message InferenceRequestBatch {
+  repeated InferenceRequest requests = 1;
+}
+
+message InferenceResponse {
+  string request_id = 1;
+  string text = 2;
+  string error = 3;
+}
+
+message InferenceResponseBatch {
+  repeated InferenceResponse responses = 1;
+}
